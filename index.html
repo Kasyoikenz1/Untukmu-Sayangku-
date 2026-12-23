@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untukmu — Sepucuk Surat Kecil</title>
+  <meta name="theme-color" content="#FFE8A3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-cream effects-on">
+  <!-- Ambient sunlit backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="sunbeam sunbeam-1"></div>
+    <div class="sunbeam sunbeam-2"></div>
+    <div class="sunbeam sunbeam-3"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div id="particles-layer" class="particles-layer"></div>
+    <div id="paw-trail-layer" class="paw-trail-layer"></div>
+  </div>
+
+  <!-- Interactive click paw & sparkle layer -->
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <!-- Golden screen transition veil -->
+  <div id="transition-veil" class="transition-veil" aria-hidden="true">
+    <div class="veil-paw-burst"></div>
+  </div>
+
+  <!-- ==================== SCREEN 1: LOGIN ==================== -->
+  <main id="login-screen" class="screen screen-active" aria-label="Halaman Masuk">
+    <div class="login-wrap">
+      <!-- Peeking Interactive Ginger Cat -->
+      <div class="login-cat-stage" id="login-cat-stage" title="Elus aku!">
+        <div class="cat-bubble" id="login-cat-bubble" aria-live="polite">meong~ halo!</div>
+        <svg class="login-cat-svg" id="login-cat" viewBox="0 0 220 150" role="img" aria-label="Kucing oranye mengintip di atas kartu masuk">
+          <!-- Tail behind card -->
+          <g class="cat-tail-group">
+            <path class="cat-tail" d="M 166 132 C 198 128, 212 96, 198 78 C 190 68, 176 74, 182 88" fill="none" stroke="#E89A4B" stroke-width="14" stroke-linecap="round" />
+            <path d="M 166 132 C 198 128, 212 96, 198 78" fill="none" stroke="#C9732B" stroke-width="4" stroke-dasharray="6 10" stroke-linecap="round" opacity="0.55" />
+          </g>
+
+          <!-- Ears -->
+          <g class="cat-ear cat-ear-left">
+            <path d="M 66 78 L 54 28 Q 54 20 62 24 L 94 52 Z" fill="#F2A65A" stroke="#7A4B23" stroke-width="3" stroke-linejoin="round" />
+            <path d="M 68 68 L 62 38 L 84 56 Z" fill="#F8B6B2" />
+          </g>
+          <g class="cat-ear cat-ear-right">
+            <path d="M 154 78 L 166 28 Q 166 20 158 24 L 126 52 Z" fill="#F2A65A" stroke="#7A4B23" stroke-width="3" stroke-linejoin="round" />
+            <path d="M 152 68 L 158 38 L 136 56 Z" fill="#F8B6B2" />
+          </g>
+
+          <!-- Head / Body peeking -->
+          <g class="cat-head-group">
+            <ellipse cx="110" cy="96" rx="56" ry="46" fill="#F4AE64" stroke="#7A4B23" stroke-width="3" />
+            <!-- Soft cream muzzle/belly patch -->
+            <ellipse cx="110" cy="112" rx="34" ry="22" fill="#FFF4DE" />
+            <!-- Forehead tabby stripes -->
+            <path d="M 101 56 Q 103 66 103 70" fill="none" stroke="#C9732B" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
+            <path d="M 110 53 Q 110 64 110 72" fill="none" stroke="#C9732B" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+            <path d="M 119 56 Q 117 66 117 70" fill="none" stroke="#C9732B" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
+
+            <!-- Blush cheeks -->
+            <ellipse class="cat-blush" cx="76" cy="101" rx="9" ry="5" fill="#F7A1A1" opacity="0.55" />
+            <ellipse class="cat-blush" cx="144" cy="101" rx="9" ry="5" fill="#F7A1A1" opacity="0.55" />
+
+            <!-- Eyes (normal + tracking pupils) -->
+            <g class="cat-eyes-open" id="login-eyes-open">
+              <g class="cat-eye-blink">
+                <circle cx="88" cy="90" r="9.5" fill="#FFF9EE" stroke="#7A4B23" stroke-width="2" />
+                <g class="cat-pupil" id="pupil-left">
+                  <circle cx="88" cy="90" r="5.5" fill="#3B2616" />
+                  <circle cx="90" cy="87.8" r="2" fill="#FFFFFF" />
+                </g>
+              </g>
+              <g class="cat-eye-blink">
+                <circle cx="132" cy="90" r="9.5" fill="#FFF9EE" stroke="#7A4B23" stroke-width="2" />
+                <g class="cat-pupil" id="pupil-right">
+                  <circle cx="132" cy="90" r="5.5" fill="#3B2616" />
+                  <circle cx="134" cy="87.8" r="2" fill="#FFFFFF" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Happy squint eyes -->
+            <g class="cat-eyes-happy" opacity="0">
+              <path d="M 79 92 Q 88 81 97 92" fill="none" stroke="#3B2616" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M 123 92 Q 132 81 141 92" fill="none" stroke="#3B2616" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Sad/confused eyes -->
+            <g class="cat-eyes-sad" opacity="0">
+              <path d="M 80 86 L 95 92" stroke="#3B2616" stroke-width="3" stroke-linecap="round" />
+              <path d="M 140 86 L 125 92" stroke="#3B2616" stroke-width="3" stroke-linecap="round" />
+              <circle cx="88" cy="94" r="4.2" fill="#3B2616" />
+              <circle cx="132" cy="94" r="4.2" fill="#3B2616" />
+            </g>
+
+            <!-- Nose & smile -->
+            <path d="M 105 99 Q 110 96 115 99 L 110 105 Z" fill="#EC8B8B" />
+            <path class="cat-mouth" d="M 101 108 Q 106 114 110 105 Q 114 114 119 108" fill="none" stroke="#6B4223" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Whiskers -->
+            <g stroke="#7A4B23" stroke-width="2" stroke-linecap="round" opacity="0.65">
+              <line x1="65" y1="98" x2="46" y2="94" />
+              <line x1="64" y1="104" x2="45" y2="106" />
+              <line x1="155" y1="98" x2="174" y2="94" />
+              <line x1="156" y1="104" x2="175" y2="106" />
+            </g>
+          </g>
+
+          <!-- Paws resting on card (slide up to cover eyes during password!) -->
+          <g class="cat-paw cat-paw-left" id="login-paw-left">
+            <ellipse cx="78" cy="136" rx="18" ry="13" fill="#FFF4DE" stroke="#7A4B23" stroke-width="3" />
+            <path d="M 70 132 L 70 142 M 78 131 L 78 143 M 86 132 L 86 142" stroke="#D2A97E" stroke-width="2" stroke-linecap="round" />
+          </g>
+          <g class="cat-paw cat-paw-right" id="login-paw-right">
+            <ellipse cx="142" cy="136" rx="18" ry="13" fill="#FFF4DE" stroke="#7A4B23" stroke-width="3" />
+            <path d="M 134 132 L 134 142 M 142 131 L 142 143 M 150 132 L 150 142" stroke="#D2A97E" stroke-width="2" stroke-linecap="round" />
+          </g>
+
+          <!-- Small floating question / sparkle -->
+          <text class="cat-emote" id="login-cat-emote" x="172" y="42" font-size="22" font-weight="700" fill="#D1831F" opacity="0">?</text>
+        </svg>
+      </div>
+
+      <section class="login-card" id="login-card">
+        <div class="card-corner-flower" aria-hidden="true">
+          <svg viewBox="0 0 60 60">
+            <g transform="translate(30,30)">
+              <ellipse cx="0" cy="-13" rx="6" ry="11" fill="#FFFDF5" stroke="#E5C97B" stroke-width="1" />
+              <ellipse cx="0" cy="-13" rx="6" ry="11" fill="#FFFDF5" stroke="#E5C97B" stroke-width="1" transform="rotate(60)" />
+              <ellipse cx="0" cy="-13" rx="6" ry="11" fill="#FFFDF5" stroke="#E5C97B" stroke-width="1" transform="rotate(120)" />
+              <ellipse cx="0" cy="-13" rx="6" ry="11" fill="#FFFDF5" stroke="#E5C97B" stroke-width="1" transform="rotate(180)" />
+              <ellipse cx="0" cy="-13" rx="6" ry="11" fill="#FFFDF5" stroke="#E5C97B" stroke-width="1" transform="rotate(240)" />
+              <ellipse cx="0" cy="-13" rx="6" ry="11" fill="#FFFDF5" stroke="#E5C97B" stroke-width="1" transform="rotate(300)" />
+              <circle cx="0" cy="0" r="8" fill="#F6C344" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="login-eyebrow">
+          <span class="mini-paw" aria-hidden="true"></span>
+          Ruang Baca Kecil
+        </p>
+        <h1 class="login-title">Untukmu, yang Kusayangi</h1>
+        <p class="login-subtitle">
+          Ada sepucuk surat yang kutulis pelan-pelan dari hati. Masuk dulu ya sebelum membukanya.
+        </p>
+
+        <form id="login-form" class="login-form" autocomplete="off" novalidate>
+          <div class="input-group">
+            <label for="username">Username</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M5 20c0-3.8 3.1-6 7-6s7 2.2 7 6"></path>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="masukkan username"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="3"></rect>
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="masukkan password"
+                inputmode="numeric"
+                autocomplete="off"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-password"
+                class="toggle-pw-btn"
+                aria-label="Tampilkan password"
+                title="Tampilkan / sembunyikan password"
+              >
+                <svg id="eye-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" id="login-submit" class="btn-primary">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-label">Masuk &amp; Lihat Surat</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <circle cx="6.5" cy="9.5" r="2"></circle>
+              <circle cx="10.2" cy="6.2" r="2"></circle>
+              <circle cx="14.4" cy="6.2" r="2"></circle>
+              <circle cx="17.8" cy="9.5" r="2"></circle>
+              <path d="M12 11.2c-3.1 0-5.4 2.3-5.4 4.7 0 1.7 1.4 2.9 3.1 2.9.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.7 0 3.1-1.2 3.1-2.9 0-2.4-2.3-4.7-5.4-4.7Z"></path>
+            </svg>
+          </button>
+        </form>
+
+        <p class="login-footnote">disimpan khusus untuk dibaca dengan tenang</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== SCREEN 2: ENVELOPE ==================== -->
+  <section id="envelope-screen" class="screen" aria-label="Buka Surat">
+    <button type="button" class="floating-logout" id="envelope-logout" title="Keluar">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+      <span>Keluar</span>
+    </button>
+
+    <div class="envelope-stage">
+      <div class="envelope-greeting">
+        <p class="greeting-kicker">berhasil masuk</p>
+        <h2 class="greeting-title">Hai, sayangku</h2>
+        <p class="greeting-subtitle">
+          Ada sepucuk surat kecil untukmu di dalam amplop ini.<br />
+          Ketuk segelnya untuk membuka pelan-pelan ya.
+        </p>
+      </div>
+
+      <div class="envelope-scene" id="envelope-scene">
+        <!-- Cute Companion Calico Cat sitting beside the envelope -->
+        <div class="envelope-cat-wrap" id="envelope-cat-wrap" title="Elus kucing penjaga surat!">
+          <div class="cat-bubble env-cat-bubble" id="env-cat-bubble">buka pelan-pelan ya~</div>
+          <svg class="envelope-cat-svg" viewBox="0 0 160 155" role="img" aria-label="Kucing lucu penjaga amplop">
+            <!-- Ground shadow -->
+            <ellipse cx="82" cy="142" rx="46" ry="8" fill="#C9993A" opacity="0.22" />
+            <!-- Tail -->
+            <path class="env-cat-tail" d="M 116 128 C 148 124, 154 90, 136 78 C 127 72, 122 80, 128 88" fill="none" stroke="#F0A354" stroke-width="11" stroke-linecap="round" />
+            <!-- Body -->
+            <ellipse cx="82" cy="112" rx="34" ry="30" fill="#FFF7E8" stroke="#7A4B23" stroke-width="2.8" />
+            <!-- Ginger patch on back -->
+            <path d="M 96 86 C 118 96, 118 124, 102 135 C 94 128, 92 104, 96 86 Z" fill="#F2A65A" opacity="0.9" />
+            <!-- Tiny yellow scarf/collar -->
+            <path d="M 60 90 Q 82 100 104 90" fill="none" stroke="#E8AE2C" stroke-width="6" stroke-linecap="round" />
+            <circle cx="82" cy="96" r="5" fill="#F6C344" stroke="#7A4B23" stroke-width="1.8" />
+
+            <!-- Ears -->
+            <g class="cat-ear-left">
+              <path d="M 52 54 L 46 20 Q 47 14 54 18 L 72 38 Z" fill="#F2A65A" stroke="#7A4B23" stroke-width="2.8" stroke-linejoin="round" />
+              <path d="M 54 47 L 51 28 L 66 40 Z" fill="#F8B6B2" />
+            </g>
+            <g class="cat-ear-right">
+              <path d="M 112 54 L 118 20 Q 117 14 110 18 L 92 38 Z" fill="#8C5D3C" stroke="#7A4B23" stroke-width="2.8" stroke-linejoin="round" />
+              <path d="M 110 47 L 113 28 L 98 40 Z" fill="#F8B6B2" />
+            </g>
+
+            <!-- Head -->
+            <ellipse cx="82" cy="64" rx="37" ry="30" fill="#FFF7E8" stroke="#7A4B23" stroke-width="2.8" />
+            <!-- Cute calico spot on head -->
+            <path d="M 48 56 C 46 38, 66 34, 78 38 C 72 48, 60 58, 48 56 Z" fill="#F2A65A" />
+            <path d="M 90 36 C 106 36, 118 46, 116 60 C 104 54, 94 46, 90 36 Z" fill="#9A6844" />
+
+            <!-- Blush -->
+            <ellipse cx="59" cy="70" rx="6.5" ry="3.8" fill="#F7A1A1" opacity="0.6" />
+            <ellipse cx="105" cy="70" rx="6.5" ry="3.8" fill="#F7A1A1" opacity="0.6" />
+
+            <!-- Eyes -->
+            <g class="env-eyes-normal">
+              <g class="cat-eye-blink">
+                <circle cx="67" cy="63" r="5" fill="#3B2616" />
+                <circle cx="68.5" cy="61.2" r="1.8" fill="#FFFFFF" />
+              </g>
+              <g class="cat-eye-blink">
+                <circle cx="97" cy="63" r="5" fill="#3B2616" />
+                <circle cx="98.5" cy="61.2" r="1.8" fill="#FFFFFF" />
+              </g>
+            </g>
+            <g class="env-eyes-happy" opacity="0">
+              <path d="M 61 65 Q 67 57 73 65" fill="none" stroke="#3B2616" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M 91 65 Q 97 57 103 65" fill="none" stroke="#3B2616" stroke-width="2.8" stroke-linecap="round" />
+            </g>
+
+            <!-- Nose & smile -->
+            <path d="M 79 69 Q 82 67 85 69 L 82 73 Z" fill="#EC8B8B" />
+            <path d="M 76 75 Q 79 79 82 73 Q 85 79 88 75" fill="none" stroke="#6B4223" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Whiskers -->
+            <g stroke="#7A4B23" stroke-width="1.6" stroke-linecap="round" opacity="0.6">
+              <line x1="50" y1="68" x2="36" y2="66" />
+              <line x1="50" y1="73" x2="36" y2="75" />
+              <line x1="114" y1="68" x2="128" y2="66" />
+              <line x1="114" y1="73" x2="128" y2="75" />
+            </g>
+
+            <!-- Front Paws -->
+            <ellipse cx="68" cy="136" rx="10" ry="7" fill="#FFF7E8" stroke="#7A4B23" stroke-width="2.5" />
+            <ellipse class="env-cat-wave-paw" cx="96" cy="136" rx="10" ry="7" fill="#FFF7E8" stroke="#7A4B23" stroke-width="2.5" />
+          </svg>
+        </div>
+
+        <!-- 3D Envelope -->
+        <button
+          type="button"
+          class="envelope-wrapper"
+          id="envelope-wrapper"
+          aria-label="Buka amplop surat"
+        >
+          <span class="envelope-glow" aria-hidden="true"></span>
+          <div class="envelope" id="envelope">
+            <!-- Back interior -->
+            <div class="env-back"></div>
+
+            <!-- Letter sheet sliding out -->
+            <div class="env-letter" id="env-letter">
+              <div class="env-letter-inner">
+                <span class="env-letter-tag">sepucuk surat</span>
+                <p class="env-letter-heading">Untuk Kamu</p>
+                <div class="env-letter-lines">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span class="short"></span>
+                </div>
+                <span class="env-letter-paw" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="#E3A82B">
+                    <circle cx="6.5" cy="9.5" r="2"></circle>
+                    <circle cx="10.2" cy="6.2" r="2"></circle>
+                    <circle cx="14.4" cy="6.2" r="2"></circle>
+                    <circle cx="17.8" cy="9.5" r="2"></circle>
+                    <path d="M12 11.2c-3.1 0-5.4 2.3-5.4 4.7 0 1.7 1.4 2.9 3.1 2.9.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.7 0 3.1-1.2 3.1-2.9 0-2.4-2.3-4.7-5.4-4.7Z"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Side & bottom front pocket folds -->
+            <div class="env-side env-left"></div>
+            <div class="env-side env-right"></div>
+            <div class="env-front">
+              <div class="env-address">
+                <span class="env-to-label">Kepada:</span>
+                <span class="env-to-name">Sayangku</span>
+              </div>
+              <div class="env-stamp" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="32" height="32">
+                  <circle cx="20" cy="22" r="10" fill="#F4B062" />
+                  <path d="M 12 16 L 10 8 L 17 13 Z" fill="#F4B062" />
+                  <path d="M 28 16 L 30 8 L 23 13 Z" fill="#F4B062" />
+                  <circle cx="16.5" cy="21" r="1.6" fill="#5A3921" />
+                  <circle cx="23.5" cy="21" r="1.6" fill="#5A3921" />
+                  <path d="M 18.5 24 Q 20 26 21.5 24" fill="none" stroke="#5A3921" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+                <span>POS HATI</span>
+              </div>
+            </div>
+
+            <!-- Top animated 3D flap -->
+            <div class="env-flap" id="env-flap">
+              <div class="env-flap-face env-flap-front"></div>
+              <div class="env-flap-face env-flap-back"></div>
+            </div>
+
+            <!-- Wax Seal Button Visual -->
+            <div class="wax-seal" id="wax-seal" aria-hidden="true">
+              <span class="seal-pulse"></span>
+              <span class="seal-core">
+                <svg viewBox="0 0 32 32" width="34" height="34" fill="#FFF3D6">
+                  <circle cx="9" cy="13" r="2.7"></circle>
+                  <circle cx="13.8" cy="8.5" r="2.7"></circle>
+                  <circle cx="18.8" cy="8.5" r="2.7"></circle>
+                  <circle cx="23" cy="13" r="2.7"></circle>
+                  <path d="M16 14.5c-4.2 0-7.2 3-7.2 6.2 0 2.3 1.9 3.8 4.1 3.8 1.2 0 2.1-.5 3.1-.5s1.9.5 3.1.5c2.2 0 4.1-1.5 4.1-3.8 0-3.2-3-6.2-7.2-6.2Z"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <p class="envelope-hint" id="envelope-hint">
+          <span class="hint-dot"></span>
+          Ketuk amplop untuk membuka surat
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: LETTER READING VIEW ==================== -->
+  <section id="letter-screen" class="screen" aria-label="Isi Surat">
+    <!-- Fixed reading progress bar with tiny walking cat -->
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+      <div class="progress-cat" id="progress-cat">
+        <svg viewBox="0 0 36 28" width="30" height="24">
+          <path class="pcat-tail" d="M 6 19 C 1 16, 1 9, 6 7" fill="none" stroke="#D98A2B" stroke-width="3.2" stroke-linecap="round" />
+          <ellipse cx="16" cy="18" rx="9" ry="6.5" fill="#F2A65A" stroke="#7A4B23" stroke-width="1.6" />
+          <circle cx="26" cy="12" r="6" fill="#F2A65A" stroke="#7A4B23" stroke-width="1.6" />
+          <path d="M 22 8 L 21 3 L 26 6.5 Z" fill="#F2A65A" stroke="#7A4B23" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M 28 7.5 L 31 3 L 31 9 Z" fill="#F2A65A" stroke="#7A4B23" stroke-width="1.4" stroke-linejoin="round" />
+          <circle cx="28" cy="11.5" r="1.2" fill="#3B2616" />
+          <line class="pcat-leg-a" x1="12" y1="22" x2="10" y2="27" stroke="#7A4B23" stroke-width="2.4" stroke-linecap="round" />
+          <line class="pcat-leg-b" x1="20" y1="22" x2="22" y2="27" stroke="#7A4B23" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Top frosted reading toolbar -->
+    <header class="reading-toolbar" id="reading-toolbar">
+      <div class="toolbar-left">
+        <button type="button" class="tool-btn" id="refold-btn" title="Lipat kembali ke amplop">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span class="tool-text">Lipat Surat</span>
+        </button>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="font-controls" role="group" aria-label="Ukuran teks">
+          <button type="button" class="tool-btn icon-only" id="font-dec" title="Perkecil huruf" aria-label="Perkecil huruf">A-</button>
+          <button type="button" class="tool-btn icon-only" id="font-inc" title="Perbesar huruf" aria-label="Perbesar huruf">A+</button>
+        </div>
+
+        <button type="button" class="tool-btn" id="theme-toggle" title="Ganti warna kertas">
+          <span class="theme-swatch" id="theme-swatch"></span>
+          <span class="tool-text" id="theme-label">Krem</span>
+        </button>
+
+        <button type="button" class="tool-btn active" id="effects-toggle" title="Efek kucing & partikel">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <circle cx="6.5" cy="9.5" r="2"></circle>
+            <circle cx="10.2" cy="6.2" r="2"></circle>
+            <circle cx="14.4" cy="6.2" r="2"></circle>
+            <circle cx="17.8" cy="9.5" r="2"></circle>
+            <path d="M12 11.2c-3.1 0-5.4 2.3-5.4 4.7 0 1.7 1.4 2.9 3.1 2.9.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.7 0 3.1-1.2 3.1-2.9 0-2.4-2.3-4.7-5.4-4.7Z"></path>
+          </svg>
+          <span class="tool-text">Efek</span>
+        </button>
+
+        <button type="button" class="tool-btn icon-only" id="letter-logout" title="Keluar" aria-label="Keluar">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Paper container with layered backing sheets -->
+    <div class="paper-stage">
+      <!-- Peeking side cat (left, shows while scrolling) -->
+      <div class="side-peek-cat side-peek-left" id="side-peek-left" aria-hidden="true">
+        <svg viewBox="0 0 90 120" width="76" height="102">
+          <path d="M 18 28 L 12 4 L 36 18 Z" fill="#F2A65A" stroke="#7A4B23" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M 52 28 L 58 4 L 34 18 Z" fill="#F2A65A" stroke="#7A4B23" stroke-width="2.6" stroke-linejoin="round" />
+          <circle cx="35" cy="54" r="32" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.6" />
+          <ellipse cx="44" cy="64" rx="18" ry="13" fill="#FFF4DE" />
+          <circle cx="28" cy="48" r="4" fill="#3B2616" />
+          <circle cx="29.2" cy="46.8" r="1.4" fill="#FFFFFF" />
+          <circle cx="48" cy="48" r="4" fill="#3B2616" />
+          <circle cx="49.2" cy="46.8" r="1.4" fill="#FFFFFF" />
+          <path d="M 38 56 L 42 56 L 40 59 Z" fill="#EC8B8B" />
+          <path d="M 35 61 Q 38 64 40 59 Q 42 64 45 61" fill="none" stroke="#6B4223" stroke-width="2" stroke-linecap="round" />
+          <ellipse cx="20" cy="57" rx="5.5" ry="3.2" fill="#F7A1A1" opacity="0.6" />
+          <ellipse cx="56" cy="57" rx="5.5" ry="3.2" fill="#F7A1A1" opacity="0.6" />
+          <!-- Tiny paw holding edge -->
+          <ellipse cx="66" cy="82" rx="12" ry="9" fill="#FFF4DE" stroke="#7A4B23" stroke-width="2.5" />
+          <!-- Tiny daisy flower -->
+          <g transform="translate(69, 64)">
+            <line x1="-2" y1="0" x2="-4" y2="18" stroke="#7CA35D" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="0" cy="-6" r="4.2" fill="#FFFDF5" />
+            <circle cx="5.5" cy="-2" r="4.2" fill="#FFFDF5" />
+            <circle cx="3.5" cy="4" r="4.2" fill="#FFFDF5" />
+            <circle cx="-3.5" cy="4" r="4.2" fill="#FFFDF5" />
+            <circle cx="-5.5" cy="-2" r="4.2" fill="#FFFDF5" />
+            <circle cx="0" cy="0" r="4" fill="#F6C344" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Peeking side cat (right, shows lower down while scrolling) -->
+      <div class="side-peek-cat side-peek-right" id="side-peek-right" aria-hidden="true">
+        <svg viewBox="0 0 90 120" width="76" height="102">
+          <path d="M 38 28 L 32 4 L 56 18 Z" fill="#FFF4DE" stroke="#7A4B23" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M 72 28 L 78 4 L 54 18 Z" fill="#F2A65A" stroke="#7A4B23" stroke-width="2.6" stroke-linejoin="round" />
+          <circle cx="55" cy="54" r="32" fill="#FFF6E5" stroke="#7A4B23" stroke-width="2.6" />
+          <path d="M 60 22 C 78 24, 88 38, 84 54 C 72 48, 62 36, 60 22 Z" fill="#F2A65A" />
+          <path d="M 40 49 Q 45 43 50 49" fill="none" stroke="#3B2616" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M 60 49 Q 65 43 70 49" fill="none" stroke="#3B2616" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M 52 56 L 56 56 L 54 59 Z" fill="#EC8B8B" />
+          <path d="M 49 61 Q 52 64 54 59 Q 56 64 59 61" fill="none" stroke="#6B4223" stroke-width="2" stroke-linecap="round" />
+          <ellipse cx="38" cy="57" rx="5.5" ry="3.2" fill="#F7A1A1" opacity="0.6" />
+          <ellipse cx="70" cy="57" rx="5.5" ry="3.2" fill="#F7A1A1" opacity="0.6" />
+          <ellipse cx="26" cy="82" rx="12" ry="9" fill="#FFF4DE" stroke="#7A4B23" stroke-width="2.5" />
+          <path d="M 16 42 C 12 36, 4 38, 4 45 C 4 51, 16 58, 16 58 C 16 58, 28 51, 28 45 C 28 38, 20 36, 16 42 Z" fill="#F4A261" opacity="0.9" />
+        </svg>
+      </div>
+
+      <div class="paper-stack">
+        <div class="paper-sheet-back paper-back-1" aria-hidden="true"></div>
+        <div class="paper-sheet-back paper-back-2" aria-hidden="true"></div>
+
+        <article class="letter-paper" id="letter-paper">
+          <!-- Washi tapes -->
+          <div class="washi-tape washi-left" aria-hidden="true"></div>
+          <div class="washi-tape washi-right" aria-hidden="true"></div>
+
+          <!-- Delicate pressed chamomile sprig -->
+          <svg class="paper-flower" viewBox="0 0 110 120" aria-hidden="true">
+            <path d="M 88 10 Q 70 50, 42 108" fill="none" stroke="#8FA96B" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+            <path d="M 67 54 Q 48 56, 40 70" fill="none" stroke="#8FA96B" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+            <g transform="translate(86, 20) scale(0.95)">
+              <ellipse cx="0" cy="-12" rx="4.8" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="0.9" />
+              <ellipse cx="0" cy="-12" rx="4.8" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="0.9" transform="rotate(45)" />
+              <ellipse cx="0" cy="-12" rx="4.8" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="0.9" transform="rotate(90)" />
+              <ellipse cx="0" cy="-12" rx="4.8" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="0.9" transform="rotate(135)" />
+              <ellipse cx="0" cy="-12" rx="4.8" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="0.9" transform="rotate(180)" />
+              <ellipse cx="0" cy="-12" rx="4.8" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="0.9" transform="rotate(225)" />
+              <ellipse cx="0" cy="-12" rx="4.8" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="0.9" transform="rotate(270)" />
+              <ellipse cx="0" cy="-12" rx="4.8" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="0.9" transform="rotate(315)" />
+              <circle cx="0" cy="0" r="7" fill="#F4C042" />
+            </g>
+            <g transform="translate(40, 72) scale(0.65)">
+              <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="1" />
+              <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="1" transform="rotate(60)" />
+              <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="1" transform="rotate(120)" />
+              <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="1" transform="rotate(180)" />
+              <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="1" transform="rotate(240)" />
+              <ellipse cx="0" cy="-12" rx="5" ry="10" fill="#FFFDF5" stroke="#E2C77E" stroke-width="1" transform="rotate(300)" />
+              <circle cx="0" cy="0" r="7.5" fill="#F4C042" />
+            </g>
+          </svg>
+
+          <!-- Sleeping curled-up cat resting peacefully on top of paper -->
+          <div class="sleeping-cat-wrap" id="sleeping-cat-wrap" title="Ketuk untuk mengelus kucing yang sedang tidur">
+            <span class="zzz zzz-1" aria-hidden="true">z</span>
+            <span class="zzz zzz-2" aria-hidden="true">Z</span>
+            <span class="zzz zzz-3" aria-hidden="true">z</span>
+            <svg class="sleeping-cat-svg" viewBox="0 0 140 82" role="img" aria-label="Kucing tidur melingkar di sudut surat">
+              <ellipse cx="68" cy="70" rx="52" ry="7" fill="#C49A42" opacity="0.18" />
+              <g class="sleep-breath">
+                <ellipse cx="68" cy="52" rx="46" ry="22" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.5" />
+                <!-- Tabby stripes -->
+                <path d="M 62 31 Q 66 40 64 46" fill="none" stroke="#C9732B" stroke-width="3.2" stroke-linecap="round" opacity="0.65" />
+                <path d="M 76 30 Q 80 39 78 46" fill="none" stroke="#C9732B" stroke-width="3.2" stroke-linecap="round" opacity="0.65" />
+                <path d="M 90 33 Q 93 41 90 47" fill="none" stroke="#C9732B" stroke-width="3.2" stroke-linecap="round" opacity="0.65" />
+                <!-- Curled tail -->
+                <path d="M 106 54 C 124 58, 122 72, 92 71 C 74 71, 60 70, 50 67" fill="none" stroke="#E89A4B" stroke-width="11" stroke-linecap="round" />
+                <path d="M 106 54 C 124 58, 122 72, 92 71" fill="none" stroke="#7A4B23" stroke-width="2.4" stroke-linecap="round" />
+                <!-- Sleeping head tucked -->
+                <ellipse cx="38" cy="50" rx="22" ry="18" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.5" />
+                <path d="M 24 38 L 20 22 L 34 33 Z" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.3" stroke-linejoin="round" />
+                <path d="M 46 36 L 54 22 L 56 38 Z" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.3" stroke-linejoin="round" />
+                <path d="M 26 35 L 24 27 L 31 33 Z" fill="#F8B6B2" />
+                <path d="M 49 35 L 53 27 L 54 36 Z" fill="#F8B6B2" />
+                <!-- Closed happy sleepy eyes -->
+                <path d="M 26 50 Q 30 54 34 50" fill="none" stroke="#5A3921" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M 40 50 Q 44 54 48 50" fill="none" stroke="#5A3921" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Cute blush -->
+                <ellipse cx="24" cy="55" rx="4" ry="2.2" fill="#F7A1A1" opacity="0.65" />
+                <ellipse cx="50" cy="55" rx="4" ry="2.2" fill="#F7A1A1" opacity="0.65" />
+                <!-- Nose -->
+                <path d="M 35 55 L 39 55 L 37 58 Z" fill="#EC8B8B" />
+                <!-- Tiny paw under chin -->
+                <ellipse cx="44" cy="65" rx="9" ry="5.5" fill="#FFF4DE" stroke="#7A4B23" stroke-width="2" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Letter header -->
+          <header class="letter-header">
+            <p class="letter-salutation">Untukmu, sayangku</p>
+            <p class="letter-epigraph">(nada bicara pelan, tanpa sindiran, dan benar-benar ingin saling memahami)</p>
+            <div class="ornament-divider" aria-hidden="true">
+              <span class="orn-line"></span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <circle cx="6.5" cy="9.5" r="2"></circle>
+                <circle cx="10.2" cy="6.2" r="2"></circle>
+                <circle cx="14.4" cy="6.2" r="2"></circle>
+                <circle cx="17.8" cy="9.5" r="2"></circle>
+                <path d="M12 11.2c-3.1 0-5.4 2.3-5.4 4.7 0 1.7 1.4 2.9 3.1 2.9.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.7 0 3.1-1.2 3.1-2.9 0-2.4-2.3-4.7-5.4-4.7Z"></path>
+              </svg>
+              <span class="orn-line"></span>
+            </div>
+          </header>
+
+          <!-- Faint edge paw watermark -->
+          <div class="paper-watermark-paws" aria-hidden="true"></div>
+
+          <!-- Full letter body injected verbatim by app.js for clean reveal animation -->
+          <div class="letter-body" id="letter-body"></div>
+
+          <!-- Sincere, warm closing footer with two cozy cats -->
+          <footer class="letter-footer">
+            <div class="ornament-divider" aria-hidden="true">
+              <span class="orn-line"></span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M12 20s-7-4.5-9-9.1C1.7 7.6 3.8 4.5 7 4.5c2 0 3.6 1.1 5 2.7 1.4-1.6 3-2.7 5-2.7 3.2 0 5.3 3.1 4 6.4C19 15.5 12 20 12 20Z"></path>
+              </svg>
+              <span class="orn-line"></span>
+            </div>
+
+            <!-- Two cute cats sitting side by side -->
+            <div class="closing-cats-wrap" id="closing-cats-wrap" title="Elus kedua kucingnya!">
+              <svg class="closing-cats-svg" viewBox="0 0 240 125" role="img" aria-label="Dua kucing duduk berdampingan">
+                <ellipse cx="120" cy="112" rx="82" ry="9" fill="#C49A42" opacity="0.2" />
+                <!-- Floating soft heart between them -->
+                <path class="closing-heart" d="M 120 26 C 114 17, 102 20, 102 30 C 102 39, 120 50, 120 50 C 120 50, 138 39, 138 30 C 138 20, 126 17, 120 26 Z" fill="#F2B84B" opacity="0.88" />
+                <!-- Left tail -->
+                <path class="closing-tail-l" d="M 64 102 C 36 102, 26 76, 40 62" fill="none" stroke="#E89A4B" stroke-width="10" stroke-linecap="round" />
+                <!-- Right tail -->
+                <path class="closing-tail-r" d="M 176 102 C 204 102, 214 76, 200 62" fill="none" stroke="#D8C2A2" stroke-width="10" stroke-linecap="round" />
+
+                <!-- Left ginger cat -->
+                <ellipse cx="90" cy="86" rx="26" ry="24" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.5" />
+                <path d="M 66 54 L 62 28 L 80 44 Z" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 108 54 L 112 28 L 94 44 Z" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.5" stroke-linejoin="round" />
+                <ellipse cx="88" cy="58" rx="25" ry="20" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.5" />
+                <ellipse cx="88" cy="66" rx="13" ry="9" fill="#FFF4DE" />
+                <path d="M 75 56 Q 79 51 83 56" fill="none" stroke="#3B2616" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M 93 56 Q 97 51 101 56" fill="none" stroke="#3B2616" stroke-width="2.4" stroke-linecap="round" />
+                <ellipse cx="72" cy="62" rx="4.5" ry="2.6" fill="#F7A1A1" opacity="0.65" />
+                <ellipse cx="104" cy="62" rx="4.5" ry="2.6" fill="#F7A1A1" opacity="0.65" />
+                <path d="M 86 61 L 90 61 L 88 64 Z" fill="#EC8B8B" />
+                <path d="M 84 65 Q 86 68 88 64 Q 90 68 92 65" fill="none" stroke="#6B4223" stroke-width="1.8" stroke-linecap="round" />
+                <ellipse cx="79" cy="107" rx="8" ry="5.5" fill="#FFF4DE" stroke="#7A4B23" stroke-width="2" />
+                <ellipse cx="101" cy="107" rx="8" ry="5.5" fill="#FFF4DE" stroke="#7A4B23" stroke-width="2" />
+
+                <!-- Right cream cat -->
+                <ellipse cx="150" cy="86" rx="26" ry="24" fill="#FFF6E5" stroke="#7A4B23" stroke-width="2.5" />
+                <path d="M 132 54 L 128 28 L 146 44 Z" fill="#E8BE86" stroke="#7A4B23" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 174 54 L 178 28 L 160 44 Z" fill="#FFF6E5" stroke="#7A4B23" stroke-width="2.5" stroke-linejoin="round" />
+                <ellipse cx="152" cy="58" rx="25" ry="20" fill="#FFF6E5" stroke="#7A4B23" stroke-width="2.5" />
+                <path d="M 129 52 C 128 40, 140 36, 148 40 C 142 48, 136 52, 129 52 Z" fill="#E8BE86" />
+                <path d="M 139 56 Q 143 51 147 56" fill="none" stroke="#3B2616" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M 157 56 Q 161 51 165 56" fill="none" stroke="#3B2616" stroke-width="2.4" stroke-linecap="round" />
+                <ellipse cx="136" cy="62" rx="4.5" ry="2.6" fill="#F7A1A1" opacity="0.65" />
+                <ellipse cx="168" cy="62" rx="4.5" ry="2.6" fill="#F7A1A1" opacity="0.65" />
+                <path d="M 150 61 L 154 61 L 152 64 Z" fill="#EC8B8B" />
+                <path d="M 148 65 Q 150 68 152 64 Q 154 68 156 65" fill="none" stroke="#6B4223" stroke-width="1.8" stroke-linecap="round" />
+                <ellipse cx="139" cy="107" rx="8" ry="5.5" fill="#FFF6E5" stroke="#7A4B23" stroke-width="2" />
+                <ellipse cx="161" cy="107" rx="8" ry="5.5" fill="#FFF6E5" stroke="#7A4B23" stroke-width="2" />
+              </svg>
+            </div>
+
+            <p class="closing-note">Ambil waktu sebanyak yang kamu butuhkan. Nggak perlu terburu-buru.</p>
+
+            <div class="closing-actions">
+              <button type="button" class="btn-secondary" id="pet-cats-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M12 20s-7-4.5-9-9.1C1.7 7.6 3.8 4.5 7 4.5c2 0 3.6 1.1 5 2.7 1.4-1.6 3-2.7 5-2.7 3.2 0 5.3 3.1 4 6.4C19 15.5 12 20 12 20Z"></path>
+                </svg>
+                <span>Elus Kucingnya</span>
+              </button>
+              <button type="button" class="btn-secondary" id="footer-refold-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Lipat Amplop</span>
+              </button>
+            </div>
+            <div class="finish-reading-wrap">
+              <p class="finish-reading-hint">kalau hatimu sudah tenang dan selesai membaca...</p>
+              <button type="button" class="btn-finish-reading" id="finish-reading-btn">
+                <span class="btn-shimmer" aria-hidden="true"></span>
+                <span>Sudah selesai baca?</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="purr-counter" id="purr-counter" aria-live="polite"></p>
+          </footer>
+        </article>
+      </div>
+    </div>
+
+    <!-- Floating Corner Companion Cat -->
+    <div class="corner-cat" id="corner-cat">
+      <div class="corner-bubble" id="corner-bubble" aria-live="polite"></div>
+      <button type="button" class="corner-cat-btn" id="corner-cat-btn" aria-label="Elus kucing teman baca" title="Ketuk aku!">
+        <svg viewBox="0 0 100 92" width="70" height="64">
+          <path class="cc-tail" d="M 74 72 C 92 68, 96 46, 84 36" fill="none" stroke="#E89A4B" stroke-width="8" stroke-linecap="round" />
+          <ellipse cx="48" cy="64" rx="28" ry="22" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.6" />
+          <ellipse cx="48" cy="70" rx="16" ry="12" fill="#FFF4DE" />
+          <path d="M 28 38 L 22 14 L 40 28 Z" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M 68 38 L 74 14 L 56 28 Z" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M 29 33 L 26 20 L 36 28 Z" fill="#F8B6B2" />
+          <path d="M 67 33 L 70 20 L 60 28 Z" fill="#F8B6B2" />
+          <ellipse cx="48" cy="46" rx="27" ry="21" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.6" />
+          <ellipse cx="48" cy="54" rx="14" ry="9" fill="#FFF4DE" />
+          <g class="cc-eyes-open">
+            <g class="cat-eye-blink">
+              <circle cx="37" cy="44" r="4" fill="#3B2616" />
+              <circle cx="38.2" cy="42.6" r="1.4" fill="#FFFFFF" />
+            </g>
+            <g class="cat-eye-blink">
+              <circle cx="59" cy="44" r="4" fill="#3B2616" />
+              <circle cx="60.2" cy="42.6" r="1.4" fill="#FFFFFF" />
+            </g>
+          </g>
+          <g class="cc-eyes-happy" opacity="0">
+            <path d="M 32 46 Q 37 40 42 46" fill="none" stroke="#3B2616" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M 54 46 Q 59 40 64 46" fill="none" stroke="#3B2616" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+          <ellipse cx="29" cy="51" rx="4.5" ry="2.5" fill="#F7A1A1" opacity="0.6" />
+          <ellipse cx="67" cy="51" rx="4.5" ry="2.5" fill="#F7A1A1" opacity="0.6" />
+          <path d="M 45.5 49 L 50.5 49 L 48 52.5 Z" fill="#EC8B8B" />
+          <path d="M 43 54 Q 45.5 57.5 48 52.5 Q 50.5 57.5 53 54" fill="none" stroke="#6B4223" stroke-width="2" stroke-linecap="round" />
+          <ellipse cx="36" cy="83" rx="8.5" ry="5.5" fill="#FFF4DE" stroke="#7A4B23" stroke-width="2.2" />
+          <ellipse cx="60" cy="83" rx="8.5" ry="5.5" fill="#FFF4DE" stroke="#7A4B23" stroke-width="2.2" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 4: SPECIAL QUESTION ==================== -->
+  <section id="question-screen" class="screen" aria-label="Pertanyaan Spesial">
+    <div class="page-topbar">
+      <button type="button" class="tool-btn topbar-back" id="question-back-btn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"></path>
+          <path d="m11 18-6-6 6-6"></path>
+        </svg>
+        <span>Kembali ke Surat</span>
+      </button>
+      <button type="button" class="tool-btn icon-only topbar-back" id="question-logout" title="Keluar" aria-label="Keluar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="question-stage">
+      <!-- Cute Crowned Cat perched at top -->
+      <div class="royal-cat-wrap" id="royal-cat-wrap" title="Elus kucing bermahkota!">
+        <svg class="royal-cat-svg" viewBox="0 0 170 118" role="img" aria-label="Kucing lucu memakai mahkota kuning kecil">
+          <!-- Ears -->
+          <path d="M 46 66 L 38 28 L 66 46 Z" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M 124 66 L 132 28 L 104 46 Z" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M 49 58 L 44 36 L 61 48 Z" fill="#F8B6B2" />
+          <path d="M 121 58 L 126 36 L 109 48 Z" fill="#F8B6B2" />
+          <!-- Tail -->
+          <path class="royal-tail" d="M 134 104 C 158 100, 162 72, 148 64" fill="none" stroke="#E89A4B" stroke-width="10" stroke-linecap="round" />
+          <!-- Head peeking -->
+          <ellipse cx="85" cy="78" rx="48" ry="34" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.8" />
+          <ellipse cx="85" cy="90" rx="28" ry="18" fill="#FFF4DE" />
+          <!-- Blush -->
+          <ellipse cx="56" cy="84" rx="7.5" ry="4.2" fill="#F7A1A1" opacity="0.65" />
+          <ellipse cx="114" cy="84" rx="7.5" ry="4.2" fill="#F7A1A1" opacity="0.65" />
+          <!-- Sparkling eyes -->
+          <g class="cat-eye-blink">
+            <circle cx="67" cy="75" r="6" fill="#3B2616" />
+            <circle cx="69" cy="72.8" r="2.2" fill="#FFFFFF" />
+            <circle cx="65.5" cy="76.5" r="1" fill="#FFFFFF" />
+          </g>
+          <g class="cat-eye-blink">
+            <circle cx="103" cy="75" r="6" fill="#3B2616" />
+            <circle cx="105" cy="72.8" r="2.2" fill="#FFFFFF" />
+            <circle cx="101.5" cy="76.5" r="1" fill="#FFFFFF" />
+          </g>
+          <!-- Nose & smile -->
+          <path d="M 81.5 82 Q 85 80 88.5 82 L 85 86 Z" fill="#EC8B8B" />
+          <path d="M 78 88 Q 81.5 92.5 85 86 Q 88.5 92.5 92 88" fill="none" stroke="#6B4223" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Golden Crown -->
+          <g class="royal-crown">
+            <path d="M 62 46 L 58 20 L 74 33 L 85 12 L 96 33 L 112 20 L 108 46 Z" fill="#F8C846" stroke="#9B6610" stroke-width="2.4" stroke-linejoin="round" />
+            <circle cx="58" cy="19" r="3" fill="#FFFDF5" stroke="#9B6610" stroke-width="1.5" />
+            <circle cx="85" cy="11" r="3.6" fill="#FFFDF5" stroke="#9B6610" stroke-width="1.5" />
+            <circle cx="112" cy="19" r="3" fill="#FFFDF5" stroke="#9B6610" stroke-width="1.5" />
+            <rect x="64" y="38" width="42" height="5" rx="2.5" fill="#E39D1E" opacity="0.65" />
+          </g>
+          <!-- Paws -->
+          <ellipse cx="56" cy="108" rx="13" ry="8.5" fill="#FFF4DE" stroke="#7A4B23" stroke-width="2.5" />
+          <ellipse cx="114" cy="108" rx="13" ry="8.5" fill="#FFF4DE" stroke="#7A4B23" stroke-width="2.5" />
+        </svg>
+      </div>
+
+      <div class="paper-stack question-stack">
+        <div class="paper-sheet-back paper-back-1" aria-hidden="true"></div>
+        <div class="paper-sheet-back paper-back-2" aria-hidden="true"></div>
+
+        <article class="letter-paper question-paper">
+          <div class="washi-tape washi-left" aria-hidden="true"></div>
+          <div class="washi-tape washi-right" aria-hidden="true"></div>
+
+          <header class="letter-header question-header">
+            <span class="royal-kicker">satu hal terakhir</span>
+            <h2 class="letter-salutation">Untuk Ratunyaa 🤍</h2>
+            <div class="ornament-divider" aria-hidden="true">
+              <span class="orn-line"></span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M3 18h18v2H3v-2Zm2-2L3 6l5.5 4.5L12 5l3.5 5.5L21 6l-2 10H5Z"></path>
+              </svg>
+              <span class="orn-line"></span>
+            </div>
+          </header>
+
+          <div class="question-body" id="question-body">
+            <p class="q-para">dan sebelum aku mengakhiri pesan ini, ada satu hal lagi yang sebenarnya ingin aku sampaikan kepada kamu.</p>
+            <p class="q-para">setelah semua yang aku ceritakan tadi, setelah segala hal yang ingin aku perbaiki dan pelajari bersama kamu, aku ingin bertanya sekali lagi...</p>
+
+            <div class="big-question-box q-para">
+              <p class="big-question-text">maukah kamu menjadi pacarku?</p>
+            </div>
+
+            <p class="q-para">bukan hanya untuk menjalani hubungan seperti sebelumnya, tetapi untuk memulai kembali dengan pemahaman yang lebih baik, komunikasi yang lebih terbuka, dan keinginan dari dua hati yang memang sama-sama ingin saling memilih.</p>
+            <p class="q-para">aku ingin menjadikan ini sebagai awal yang lebih baik untuk kita. bukan berarti kita harus melupakan semua yang pernah terjadi, tetapi kita belajar dari semuanya dan menjadikannya alasan untuk tumbuh lebih dewasa bersama.</p>
+
+            <p class="q-para q-royal-note">tapiii, ada sedikit persyaratan dari rajanyaaa WKWKWK 🤍</p>
+
+            <ol class="royal-rules">
+              <li class="q-para">
+                <span class="rule-num">1</span>
+                <span>setelah kamu membaca dan menjawab pesan ini, aku ingin kamu screenshot jawabanmu dan berikan kepadaku. bukan untuk dijadikan bukti atau bahan mengungkit di kemudian hari, tetapi sebagai kenangan tentang keputusan yang kita ambil dengan sadar dan tulus.</span>
+              </li>
+              <li class="q-para">
+                <span class="rule-num">2</span>
+                <span>kamu nggak perlu terburu-buru memberikan jawaban. ambil waktu sebanyak yang kamu butuhkan sampai kamu benar-benar siap dan yakin dengan apa yang ingin kamu sampaikan. aku nggak mau jawaban yang lahir karena tekanan, rasa kasihan, atau takut membuatku kecewa.</span>
+              </li>
+              <li class="q-para">
+                <span class="rule-num">3</span>
+                <div class="rule-content">
+                  <p>ada satu pertanyaan yang benar-benar ingin aku dengar jawabannya dari hati kamu sendiri setelah membaca semua pesanku tadi:</p>
+                  <blockquote class="inner-heart-quote">
+                    apakah kamu benar-benar tulus menginginkan aku sebagai pasanganmu? apakah kamu bersedia untuk sama-sama memperjuangkan hubungan ini, saling memahami, saling menjaga, dan memperbaiki apa yang memang perlu diperbaiki? bukan karena terpaksa, bukan karena kasihan, melainkan karena memang kamu juga menginginkan hubungan ini dan memilih aku dengan keinginan hatimu sendiri?
+                  </blockquote>
+                </div>
+              </li>
+            </ol>
+
+            <p class="q-para">aku ingin kamu menjawabnya sejujur mungkin. kalau memang iya, aku akan sangat bersyukur karena berarti kita punya keinginan yang sama untuk memulai dan melanjutkan semuanya dengan lebih baik. kalau ternyata ada keraguan atau hal yang masih mengganjal, aku juga ingin kamu mengatakannya. aku akan menghargai kejujuranmu.</p>
+            <p class="q-para">dan terakhir, aku nggak menjanjikan bahwa ke depannya kita nggak akan pernah menghadapi masalah. pasti akan ada hari-hari yang sulit, ada perbedaan, dan ada hal-hal yang perlu kita pelajari lagi. tapi aku berharap ketika hari-hari itu datang, kita nggak memilih untuk saling menjauh, melainkan belajar untuk saling menggenggam lebih erat.</p>
+            <p class="q-para q-royal-closing">jadi, ratunyaa... apakah kamu bersedia menerima rajanyaa sekali lagi, dan kali ini kita sama-sama membangun kerajaan yang benar-benar ingin kita tinggali bersama?</p>
+            <p class="q-para q-final-line">aku nggak ingin hanya menjadi seseorang yang kamu miliki. aku ingin menjadi seseorang yang memang kamu pilih, sebagaimana aku yang dengan sadar masih memilih kamu. 🤍</p>
+          </div>
+
+          <!-- Honest Answer Form -->
+          <div class="answer-section" id="answer-section">
+            <div class="ornament-divider" aria-hidden="true">
+              <span class="orn-line"></span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <circle cx="6.5" cy="9.5" r="2"></circle>
+                <circle cx="10.2" cy="6.2" r="2"></circle>
+                <circle cx="14.4" cy="6.2" r="2"></circle>
+                <circle cx="17.8" cy="9.5" r="2"></circle>
+                <path d="M12 11.2c-3.1 0-5.4 2.3-5.4 4.7 0 1.7 1.4 2.9 3.1 2.9.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.7 0 3.1-1.2 3.1-2.9 0-2.4-2.3-4.7-5.4-4.7Z"></path>
+              </svg>
+              <span class="orn-line"></span>
+            </div>
+
+            <h3 class="answer-title">Jawaban dari Hati Kamu</h3>
+            <p class="answer-subtitle">Pilih yang paling jujur menggambarkan perasaanmu, lalu tuliskan apa yang ingin kamu sampaikan.</p>
+
+            <form id="answer-form" class="answer-form" novalidate>
+              <div class="choice-grid" role="radiogroup" aria-label="Pilihan jawaban">
+                <button type="button" class="choice-card" data-choice="Iya, aku bersedia 🤍" data-tone="yes" role="radio" aria-checked="false">
+                  <span class="choice-icon" aria-hidden="true">👑</span>
+                  <span class="choice-label">Iya, aku bersedia 🤍</span>
+                  <span class="choice-desc">aku mau memulai lagi bersamamu</span>
+                </button>
+                <button type="button" class="choice-card" data-choice="Aku butuh waktu dulu" data-tone="time" role="radio" aria-checked="false">
+                  <span class="choice-icon" aria-hidden="true">🌙</span>
+                  <span class="choice-label">Aku butuh waktu dulu</span>
+                  <span class="choice-desc">aku ingin memikirkannya dengan tenang</span>
+                </button>
+                <button type="button" class="choice-card" data-choice="Ada yang ingin aku ceritakan" data-tone="talk" role="radio" aria-checked="false">
+                  <span class="choice-icon" aria-hidden="true">💌</span>
+                  <span class="choice-label">Ada yang ingin aku ceritakan</span>
+                  <span class="choice-desc">aku mau jujur dulu soal perasaanku</span>
+                </button>
+              </div>
+
+              <div class="answer-textarea-wrap">
+                <label for="answer-message">Ceritakan jawaban jujurmu di sini</label>
+                <textarea
+                  id="answer-message"
+                  rows="5"
+                  placeholder="tulis pelan-pelan apa yang benar-benar kamu rasakan dari hati ya..."
+                ></textarea>
+              </div>
+
+              <p class="login-error" id="answer-error" role="alert" aria-live="polite"></p>
+
+              <button type="submit" class="btn-primary answer-submit-btn">
+                <span class="btn-shimmer" aria-hidden="true"></span>
+                <span>Simpan &amp; Lihat Hasil Jawabanku</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M12 20s-7-4.5-9-9.1C1.7 7.6 3.8 4.5 7 4.5c2 0 3.6 1.1 5 2.7 1.4-1.6 3-2.7 5-2.7 3.2 0 5.3 3.1 4 6.4C19 15.5 12 20 12 20Z"></path>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 5: RESULT / KEEPSAKE SCREEN ==================== -->
+  <section id="result-screen" class="screen" aria-label="Hasil Jawaban">
+    <div class="result-stage">
+      <!-- Screenshot-worthy Keepsake Card -->
+      <div class="keepsake-card" id="keepsake-card">
+        <div class="keepsake-border" aria-hidden="true"></div>
+        <div class="washi-tape washi-left keepsake-tape" aria-hidden="true"></div>
+        <div class="washi-tape washi-right keepsake-tape" aria-hidden="true"></div>
+
+        <!-- Cute celebratory cats inside keepsake header -->
+        <div class="keepsake-cats" aria-hidden="true">
+          <svg viewBox="0 0 230 110" width="196" height="94">
+            <ellipse cx="115" cy="98" rx="76" ry="8" fill="#C49A42" opacity="0.2" />
+            <!-- Soft floating heart -->
+            <path class="closing-heart" d="M 115 24 C 109 15, 97 18, 97 28 C 97 37, 115 48, 115 48 C 115 48, 133 37, 133 28 C 133 18, 121 15, 115 24 Z" fill="#F2B84B" />
+            <!-- Left king cat -->
+            <ellipse cx="82" cy="76" rx="23" ry="20" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.4" />
+            <path d="M 62 48 L 58 26 L 74 39 Z" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M 100 48 L 104 26 L 88 39 Z" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.4" stroke-linejoin="round" />
+            <ellipse cx="82" cy="54" rx="22" ry="18" fill="#F4AE64" stroke="#7A4B23" stroke-width="2.4" />
+            <path d="M 70 52 Q 74 47 78 52" fill="none" stroke="#3B2616" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M 86 52 Q 90 47 94 52" fill="none" stroke="#3B2616" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="67" cy="58" rx="4" ry="2.4" fill="#F7A1A1" opacity="0.7" />
+            <ellipse cx="97" cy="58" rx="4" ry="2.4" fill="#F7A1A1" opacity="0.7" />
+            <path d="M 80 57 L 84 57 L 82 60 Z" fill="#EC8B8B" />
+            <!-- Tiny crown left -->
+            <path d="M 72 37 L 70 25 L 77 31 L 82 22 L 87 31 L 94 25 L 92 37 Z" fill="#F8C846" stroke="#9B6610" stroke-width="1.6" stroke-linejoin="round" />
+
+            <!-- Right queen cat -->
+            <ellipse cx="148" cy="76" rx="23" ry="20" fill="#FFF6E5" stroke="#7A4B23" stroke-width="2.4" />
+            <path d="M 128 48 L 124 26 L 140 39 Z" fill="#E8BE86" stroke="#7A4B23" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M 166 48 L 170 26 L 154 39 Z" fill="#FFF6E5" stroke="#7A4B23" stroke-width="2.4" stroke-linejoin="round" />
+            <ellipse cx="148" cy="54" rx="22" ry="18" fill="#FFF6E5" stroke="#7A4B23" stroke-width="2.4" />
+            <path d="M 136 52 Q 140 47 144 52" fill="none" stroke="#3B2616" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M 152 52 Q 156 47 160 52" fill="none" stroke="#3B2616" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="133" cy="58" rx="4" ry="2.4" fill="#F7A1A1" opacity="0.7" />
+            <ellipse cx="163" cy="58" rx="4" ry="2.4" fill="#F7A1A1" opacity="0.7" />
+            <path d="M 146 57 L 150 57 L 148 60 Z" fill="#EC8B8B" />
+            <!-- Tiny tiara right -->
+            <path d="M 139 37 L 138 28 L 143 32 L 148 23 L 153 32 L 158 28 L 157 37 Z" fill="#F8C846" stroke="#9B6610" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <p class="keepsake-eyebrow">Kenangan Keputusan Tulus</p>
+        <h2 class="keepsake-title" id="result-title">Terima Kasih, Sayangku 🤍</h2>
+        <p class="keepsake-subtitle" id="result-subtitle">Jawaban ini disimpan dengan tenang di halaman ini untuk menjadi kenangan.</p>
+
+        <div class="result-badge-wrap">
+          <span class="result-badge" id="result-badge">Iya, aku bersedia 🤍</span>
+        </div>
+
+        <div class="result-message-box">
+          <span class="quote-mark quote-open" aria-hidden="true">“</span>
+          <p class="result-message-text" id="result-message-text"></p>
+          <span class="quote-mark quote-close" aria-hidden="true">”</span>
+        </div>
+
+        <div class="keepsake-meta">
+          <span class="keepsake-date" id="result-date"></span>
+          <span class="keepsake-stamp">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <circle cx="6.5" cy="9.5" r="2"></circle>
+              <circle cx="10.2" cy="6.2" r="2"></circle>
+              <circle cx="14.4" cy="6.2" r="2"></circle>
+              <circle cx="17.8" cy="9.5" r="2"></circle>
+              <path d="M12 11.2c-3.1 0-5.4 2.3-5.4 4.7 0 1.7 1.4 2.9 3.1 2.9.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.7 0 3.1-1.2 3.1-2.9 0-2.4-2.3-4.7-5.4-4.7Z"></path>
+            </svg>
+            Ratunya &amp; Rajanyaa
+          </span>
+        </div>
+      </div>
+
+      <!-- Clear, sweet Screenshot instruction banner -->
+      <div class="screenshot-banner" role="status">
+        <div class="ss-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"></path>
+            <circle cx="12" cy="13" r="3"></circle>
+          </svg>
+        </div>
+        <div class="ss-text">
+          <strong>Sekarang screenshot halaman ini ya!</strong>
+          <span>Lalu kirimkan hasil screenshot-nya ke orang yang kamu sayangi 🤍</span>
+        </div>
+      </div>
+
+      <!-- Subtle navigation actions outside keepsake card -->
+      <div class="result-actions">
+        <button type="button" class="btn-secondary" id="edit-answer-btn">Ubah Jawaban</button>
+        <button type="button" class="btn-secondary" id="result-to-letter-btn">Kembali ke Surat</button>
+        <button type="button" class="btn-secondary" id="result-logout-btn">Keluar</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
